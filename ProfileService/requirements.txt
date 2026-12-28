@@ -2,3 +2,4 @@ pyodbc
 uvicorn
 marshmallow
 connexion[flask,swagger-ui]
+requests
