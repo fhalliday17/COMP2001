@@ -1,0 +1,476 @@
+openapi: 3.0.0
+info:
+  title: "Profile Service API"
+  description: "An API about Users Profiles in the Trail Application"
+  version: "1.0.0"
+
+servers:
+  - url: "http://localhost:8000"
+
+paths:
+
+  /Users:
+    get:
+      operationId: "users.read_all"
+      tags:
+        - "Users"
+      summary: "Read everything from Users"
+      responses:
+        "200":
+          description: "Successfully Read Users"
+        "404":
+          description: "User not found"
+        "500":
+          description: "Database error"
+
+    post:
+      operationId: "users.create"
+      tags:
+        - "Users"
+      summary: "Creates a new user"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        "201":
+          description: "Successfully Created User"
+        "400":
+          description: "Username and Password Required"
+        "500":
+          description: "Database Error"
+
+  /Users/{userID}:
+    get:
+      operationId: "users.read_one"
+      tags:
+        - "Users"
+      summary: "Read one from Users"
+      parameters:
+        - name: userID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "Successfully Read One User"
+        "404":
+          description: "User Not Found"
+        "500":
+          description: "Database error"
+
+    put:
+      operationId: "users.update"
+      tags:
+        - "Users"
+      summary: "Updates an existing user"
+      parameters:
+        - name: userID
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        "200":
+          description: "Successfully updated user"
+        "400":
+          description: "Username and Password Required"
+        "404":
+          description: "User not found"
+        "500":
+          description: "Database error"
+
+    delete:
+      operationId: "users.delete_one"
+      tags:
+        - "Users"
+      summary: "Deletes a user"
+      parameters:
+        - name: userID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "Successfully Deleted One User"
+        "404":
+          description: "User not found"
+        "500":
+          description: "Database error"
+
+  /Support-Tickets:
+    get:
+      operationId: "support_tickets.read_all"
+      tags:
+        - "Support Tickets"
+      summary: "Read everything from Support Tickets"
+      responses:
+        "200":
+          description: "Successfully Read Support Tickets"
+        "404":
+          description: "No support tickets found"
+        "500":
+          description: "Database error"
+
+    post:
+      operationId: "support_tickets.create"
+      tags:
+        - "Support Tickets"
+      summary: "Creates a new support ticket"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupportTicket'
+      responses:
+        "201":
+          description: "Successfully Created Support Ticket"
+        "400":
+          description: "Ticket ID and Status are required"
+        "500":
+          description: "Database error"
+
+  /Support-Tickets/{ticketID}:
+    get:
+      operationId: "support_tickets.read_one"
+      tags:
+        - "Support Tickets"
+      summary: "Read one support ticket"
+      parameters:
+        - name: ticketID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "Successfully Read One Support Ticket"
+        "404":
+          description: "Support Ticket Not Found"
+        "500":
+          description: "Database error"
+
+    put:
+      operationId: "support_tickets.update"
+      tags:
+        - "Support Tickets"
+      summary: "Updates an existing support ticket"
+      parameters:
+        - name: ticketID
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupportTicket'
+      responses:
+        "200":
+          description: "Successfully Updated Support Ticket"
+        "400":
+          description: "Ticket ID and Status are required"
+        "404":
+          description: "Support Ticket Not Found"
+        "500":
+          description: "Database error"
+
+    delete:
+      operationId: "support_tickets.delete_one"
+      tags:
+        - "Support Tickets"
+      summary: "Deletes a support ticket"
+      parameters:
+        - name: ticketID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "Successfully Deleted Support Ticket"
+        "404":
+          description: "Support Ticket Not Found"
+        "500":
+          description: "Database error"
+
+  /Activities-List:
+    get:
+      operationId: "activities_list.read_all"
+      tags:
+        - "Activities List"
+      summary: "Read everything from Activities List"
+      responses:
+        "200":
+          description: "Successfully Read Activities List"
+        "404":
+          description: "No activities found"
+        "500":
+          description: "Database error"
+
+    post:
+      operationId: "activities_list.create"
+      tags:
+        - "Activities List"
+      summary: "Creates a new activity"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Activity'
+      responses:
+        "201":
+          description: "Successfully Created Activity"
+        "400":
+          description: "Activity ID and Activity Name are required"
+        "500":
+          description: "Database error"
+
+  /Activities-List/{activityID}:
+    get:
+      operationId: "activities_list.read_one"
+      tags:
+        - "Activities List"
+      summary: "Read one activity"
+      parameters:
+        - name: activityID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "Successfully Read One Activity"
+        "404":
+          description: "Activity Not Found"
+        "500":
+          description: "Database error"
+
+    put:
+      operationId: "activities_list.update"
+      tags:
+        - "Activities List"
+      summary: "Updates an existing activity"
+      parameters:
+        - name: activityID
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Activity'
+      responses:
+        "200":
+          description: "Successfully Updated Activity"
+        "400":
+          description: "Activity ID and Activity Name are required"
+        "404":
+          description: "Activity Not Found"
+        "500":
+          description: "Database error"
+
+    delete:
+      operationId: "activities_list.delete_one"
+      tags:
+        - "Activities List"
+      summary: "Deletes an activity"
+      parameters:
+        - name: activityID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "Successfully Deleted Activity"
+        "404":
+          description: "Activity Not Found"
+        "500":
+          description: "Database error"
+
+  /User-Activities:
+    get:
+      operationId: "user_activities.read_all"
+      tags:
+        - "User Activities"
+      summary: "Read all user activities"
+      responses:
+        "200":
+          description: "Successfully Read User Activities"
+        "404":
+          description: "No user activities found"
+        "500":
+          description: "Database error"
+
+    post:
+      operationId: "user_activities.create"
+      tags:
+        - "User Activities"
+      summary: "Creates a new user activity"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserActivity'
+      responses:
+        "201":
+          description: "Successfully created user activity"
+        "500":
+          description: "Database error"
+
+  /User-Activities/{activityID}/{userID}:
+    get:
+      operationId: "user_activities.read_one"
+      tags:
+        - "User Activities"
+      summary: "Read one user activity"
+      parameters:
+        - name: activityID
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: userID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "Successfully Read One User Activity"
+        "404":
+          description: "User Activity Not Found"
+        "500":
+          description: "Database error"
+
+    put:
+      operationId: "user_activities.update"
+      tags:
+        - "User Activities"
+      summary: "Updates an existing user activity"
+      parameters:
+        - name: activityID
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: userID
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserActivity'
+      responses:
+        "200":
+          description: "Successfully Updated User Activity"
+        "404":
+          description: "User Activity Not Found"
+        "500":
+          description: "Database error"
+
+    delete:
+      operationId: "user_activities.delete_one"
+      tags:
+        - "User Activities"
+      summary: "Deletes a user activity"
+      parameters:
+        - name: activityID
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: userID
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "Successfully Deleted User Activity"
+        "404":
+          description: "User Activity Not Found"
+        "500":
+          description: "Database error"
+
+components:
+  schemas:
+
+    User:
+      type: object
+      properties:
+        USER_NAME:
+          type: string
+        FIRST_NAME:
+          type: string
+        LAST_NAME:
+          type: string
+        PASS_WORD:
+          type: string
+        ABOUT_ME:
+          type: string
+        USER_LOCATION:
+          type: string
+        UNIT_PREFERENCE:
+          type: string
+        EMAIL:
+          type: string
+
+    UserActivity:
+      type: object
+      properties:
+        ACTIVITY_ID:
+          type: integer
+        USER_ID:
+          type: integer
+
+    Activity:
+      type: object
+      required:
+        - ACTIVITY_NAME
+      properties:
+        ACTIVITY_ID:
+          type: integer
+          readOnly: true
+        ACTIVITY_NAME:
+          type: string
+
+    SupportTicket:
+      type: object
+      required:
+        - STATUS
+      properties:
+        TICKET_ID:
+          type: integer
+          readOnly: true
+        STATUS:
+          type: string
+        USER_ID:
+          type: integer
+        SUBJECT:
+          type: string
+        DESCRIPTION:
+          type: string
