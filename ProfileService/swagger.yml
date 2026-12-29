@@ -9,6 +9,35 @@ servers:
 
 paths:
 
+  /authenticate:
+    post:
+      operationId: authenticate.authenticate
+      tags:
+        - Authenticateion
+      summary: "authenticates user"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - email
+                - password
+      responses:
+        "200":
+          description: "Successfully authenticated"
+        "400":        
+          description: "Email and/or Password Missing"
+        "401":
+          description: "Invalid Email and/or password"
+
+
   /Users:
     get:
       operationId: "users.read_all"
